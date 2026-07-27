@@ -183,4 +183,117 @@
     ctx.fill();
 
     // head
-    ctx.
+    
+        // head
+    ctx.beginPath();
+    ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+    ctx.fillStyle = "#f5b971";
+    ctx.fill();
+    ctx.strokeStyle = "#cc8f4a";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // eyes
+    ctx.fillStyle = "#222";
+    ctx.beginPath();
+    ctx.arc(cx - 14, cy - 6, 4, 0, Math.PI * 2);
+    ctx.arc(cx + 14, cy - 6, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // nose
+    ctx.fillStyle = "#ff7aa2";
+    ctx.beginPath();
+    ctx.arc(cx, cy + 8, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // mouth
+    ctx.strokeStyle = "#444";
+    ctx.beginPath();
+    if (mood === "happy") {
+      ctx.arc(cx - 5, cy + 12, 5, 0, Math.PI / 2);
+      ctx.arc(cx + 5, cy + 12, 5, Math.PI / 2, Math.PI);
+    } else {
+      ctx.arc(cx, cy + 18, 10, Math.PI, 2 * Math.PI);
+    }
+    ctx.stroke();
+
+    // whiskers
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy + i * 6);
+      ctx.lineTo(cx - 28, cy + i * 4);
+      ctx.moveTo(cx + 8, cy + i * 6);
+      ctx.lineTo(cx + 28, cy + i * 4);
+      ctx.stroke();
+    }
+  }
+
+  drawCat("sad");
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const msg = document.getElementById("msg");
+
+  function moveNoButton() {
+    const parent = document.querySelector(".buttons");
+    const maxX = parent.clientWidth - noBtn.offsetWidth;
+    const maxY = parent.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  }
+
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    drawCat("happy");
+    msg.innerHTML = "❤️ Yay!! I love you too! ❤️";
+
+    // Hearts animation
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.style.position = "fixed";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      heart.style.pointerEvents = "none";
+      heart.style.transition = "transform 4s linear, opacity 4s";
+      document.body.appendChild(heart);
+
+      requestAnimationFrame(() => {
+        heart.style.transform =
+          `translateY(-${window.innerHeight + 200}px) rotate(${Math.random() * 360}deg)`;
+        heart.style.opacity = "0";
+      });
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+  });
+
+  noBtn.addEventListener("click", () => {
+    msg.textContent = "😢 Please don't say no...";
+  });
+
+  // Add to Home Screen Banner (iPhone)
+  const banner = document.getElementById("a2hsBanner");
+  const closeBanner = document.getElementById("a2hsClose");
+
+  if (
+    /iphone|ipad|ipod/i.test(navigator.userAgent) &&
+    !window.navigator.standalone
+  ) {
+    banner.style.display = "block";
+  }
+
+  closeBanner.onclick = () => {
+    banner.style.display = "none";
+  };
+</script>
+
+</body>
+</html>
